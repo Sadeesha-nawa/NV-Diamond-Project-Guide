@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="685" viewBox="0 0 1120 685" role="img" aria-labelledby="title desc">
+  <title id="title">LM311P chopping circuit draft</title>
+  <desc id="desc">A 1 kHz sine is AC coupled, biased at 1.65 V and fed to the inverting input of a 5 V LM311P. Positive feedback sets hysteresis and a 4.7 kilohm resistor pulls the open collector up to 3.3 V.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #182939; font-size: 16px; }
+    .title { font-size: 31px; font-weight: bold; }
+    .heading { font-size: 18px; font-weight: bold; }
+    .small { font-size: 14px; fill: #43576b; }
+    .net { font-size: 15px; font-weight: bold; fill: #07665f; }
+    .wire { fill: none; stroke: #244357; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .node { fill: #244357; }
+    .body { fill: #eaf5f5; stroke: #244357; stroke-width: 2.2; }
+  </style>
+  <defs>
+    <g id="resistor" class="wire"><path d="M0 0h10l5 -7 10 14 10 -14 10 14 10 -14 10 14 5 -7h10"/></g>
+    <g id="ground" class="wire"><path d="M-11 0h22M-7 5h14M-3 10h6"/></g>
+    <g id="cap-horizontal" class="wire"><path d="M0 -12v24m10 -24v24"/></g>
+  </defs>
+  <rect width="1120" height="685" fill="white"/>
+  <text x="40" y="53" class="title">LM311P chopping circuit draft</text>
+  <text x="40" y="81" class="small">Red Pitaya OUT1 · 1 kHz sine in · nominal 0–3.3 V logic out</text>
+  <rect x="40" y="110" width="395" height="430" rx="12" fill="#f6f9fb" stroke="#d6e2e9"/>
+  <rect x="449" y="110" width="631" height="430" rx="12" fill="#f6f9fb" stroke="#d6e2e9"/>
+  <text x="59" y="142" class="heading">AC coupling and input bias</text>
+  <text x="468" y="142" class="heading">Inverting comparator and 3.3 V output</text>
+
+  <path class="wire" d="M74 327h115m10 0h192M292 212v20m0 80v52m0 80v36"/>
+  <circle class="body" cx="74" cy="327" r="4"/>
+  <circle class="node" cx="292" cy="327" r="4"/>
+  <use href="#cap-horizontal" x="189" y="327"/>
+  <use href="#resistor" transform="translate(292 232) rotate(90)"/>
+  <use href="#resistor" transform="translate(292 364) rotate(90)"/>
+  <use href="#ground" x="292" y="480"/>
+  <text x="70" y="303" class="net">OUT1 center</text>
+  <text x="160" y="364" class="small">C1 · 1 µF</text>
+  <text x="292" y="201" text-anchor="middle" class="net">+3.3 V</text>
+  <text x="308" y="277" class="small">R1 · 10 kΩ</text>
+  <text x="308" y="410" class="small">R2 · 10 kΩ</text>
+  <text x="391" y="316" text-anchor="end" class="net">VBIAS</text>
+  <text x="59" y="512" class="small">OUT1 shield → circuit ground</text>
+
+  <path class="wire" d="M517 227v17m0 80v52m0 80v24M517 339h173M571 339V187h212m80 0h107v185M920 231v20m0 80v41M835 372h190M617 408h73M737 324v-92M721 429v51M764 407h75v73"/>
+  <path class="body" d="M690 300v144l145 -72z"/>
+  <use href="#resistor" transform="translate(517 244) rotate(90)"/>
+  <use href="#resistor" transform="translate(517 376) rotate(90)"/>
+  <use href="#resistor" x="783" y="187"/>
+  <use href="#resistor" transform="translate(920 251) rotate(90)"/>
+  <use href="#ground" x="517" y="480"/>
+  <use href="#ground" x="721" y="480"/>
+  <use href="#ground" x="839" y="480"/>
+  <circle class="node" cx="517" cy="339" r="4"/>
+  <circle class="node" cx="571" cy="339" r="4"/>
+  <circle class="node" cx="920" cy="372" r="4"/>
+  <circle class="node" cx="970" cy="372" r="4"/>
+  <circle class="body" cx="1025" cy="372" r="4"/>
+  <text x="517" y="217" text-anchor="middle" class="net">+3.3 V</text>
+  <text x="502" y="289" text-anchor="end" class="small">R3</text>
+  <text x="502" y="306" text-anchor="end" class="small">10 kΩ</text>
+  <text x="502" y="418" text-anchor="end" class="small">R4</text>
+  <text x="502" y="435" text-anchor="end" class="small">10 kΩ</text>
+  <text x="597" y="326" class="net">VTH</text>
+  <text x="617" y="397" class="net">VBIAS</text>
+  <text x="676" y="331" class="small">2</text>
+  <text x="676" y="429" class="small">3</text>
+  <text x="701" y="345" class="heading">+</text>
+  <text x="701" y="414" class="heading">−</text>
+  <text x="718" y="378" class="heading">LM311P</text>
+  <text x="737" y="221" text-anchor="middle" class="net">+5 V</text>
+  <text x="745" y="310" class="small">8</text>
+  <text x="732" y="460" class="small">4</text>
+  <text x="849" y="451" class="small">1 emitter</text>
+  <text x="840" y="360" class="small">7</text>
+  <text x="823" y="174" text-anchor="middle" class="small">R5 · 2.2 MΩ</text>
+  <text x="920" y="221" text-anchor="middle" class="net">+3.3 V</text>
+  <text x="904" y="287" text-anchor="end" class="small">R6</text>
+  <text x="904" y="306" text-anchor="end" class="small">4.7 kΩ</text>
+  <text x="1060" y="400" text-anchor="end" class="net">CHOP_OUT</text>
+  <text x="609" y="517" class="small">Leave pins 5 and 6 open. All ground symbols are common.</text>
+
+  <rect x="40" y="556" width="1040" height="89" rx="12" fill="#eaf5f5"/>
+  <text x="59" y="584" class="heading">Supply bypass</text>
+  <text x="59" y="610">C2 · 100 nF and C3 · 1 µF from +5 V to ground, close to pins 8 and 4</text>
+  <text x="59" y="632">C4 · 100 nF from +3.3 V to ground, near the dividers and pull-up</text>
+  <text x="1079" y="667" text-anchor="end" class="small">Use a high-impedance probe for CHOP_OUT.</text>
+</svg>

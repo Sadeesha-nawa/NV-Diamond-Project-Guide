@@ -12,7 +12,7 @@ This repository contains the **shareable website and selected preparation eviden
 - **Interactive setup:** selectable components, mode-specific connections, signal layers, map zoom and a mobile list view.
 - **Quick reference:** searchable producers, consumers, intended values and validation status for eight logical signals.
 - **Pulse timing:** adjustable offline microwave duration with a fixed 304 ns readout gate.
-- **Evidence:** the draft comparator schematic, generated sequence, saved synthetic scan and original planning sheet.
+- **Evidence:** Red Pitaya bench observations, the LM311P draft schematic, the generated sequence, the saved synthetic scan and the original planning sheet.
 
 ## Update progress
 
@@ -53,4 +53,4 @@ Only `docs/` is the website publishing source. This repository has no Site-hosti
 
 ## Status basis
 
-The recorded control evidence is from 13 October 2026; the guide records the later Red Pitaya-only architecture decision. Documentation review is 2 December 2026. Current RF, optics, detection and magnetic-field completion awaits updates from those owners. The original planning sheet includes older alternatives; the current guide's architecture decision takes precedence for sequencing.
+The offline control results are from 13 October 2026. Preliminary Red Pitaya and PyRPL bench observations are from 29 November 2026. Documentation was reviewed on 2 December 2026. Current RF, optics, detection and magnetic-field completion awaits updates from those owners. The original planning sheet includes older alternatives; the current guide's architecture decision takes precedence for sequencing.

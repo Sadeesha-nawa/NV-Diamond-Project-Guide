@@ -1,8 +1,8 @@
 # Control preparation evidence
 
-Evidence date: 13 October 2026. Documentation review: 2 December 2026.
+Offline validation on 13 October 2026. Documentation reviewed on 2 December 2026. See the [bench evidence](../evidence.html#lock-in) for the Red Pitaya and PyRPL observations from 29 November.
 
-All results described here are software/design preparation. No physical ODMR, instrument noise floor, circuit performance, FPGA timing closure, pin assignment or physical output skew is established by these examples.
+This record covers October software validation and design preparation. Physical ODMR, terminated-input noise, comparator performance, E1 pin assignments and physical sequencing still require bench evidence.
 
 ## Lock-in
 
@@ -12,7 +12,7 @@ A synthetic 60-second baseline contains 6000 samples. Its approximately 57.1 mic
 
 ## Chopping
 
-The draft uses an AC-coupled sine biased at 1.65 V and an ideal hysteretic comparator. A centered threshold gives 50% duty; a +50 mV threshold shift gives approximately 48.21%. The model assumes 6 mV total hysteresis and ideal output switching. Real output levels, rise time, delay, loading and startup behavior remain unmeasured.
+The earlier ideal model uses an AC-coupled sine biased at 1.65 V and an ideal hysteretic comparator. A centered threshold gives 50% duty; a +50 mV threshold shift gives approximately 48.21%. The model assumes 6 mV total hysteresis and ideal output switching. Real output levels, rise time, delay, loading and startup behavior remain unmeasured. See the [LM311P first-light draft](lm311p-schematic.svg) for the current circuit design.
 
 ## Sequencer
 

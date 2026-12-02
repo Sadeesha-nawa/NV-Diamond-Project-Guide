@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The NV-diamond project guide: interactive setup, signal interfaces, recorded progress, evidence and open decisions for the Carolina Chip Fab ensemble ODMR experiment.">
+  <link rel="canonical" href="https://sadeesha-nawa.github.io/NV-Diamond-Project-Guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NV-Diamond Project — Setup, Reference & Progress">
+  <meta property="og:description" content="Explore the full experiment, look up signal interfaces and follow evidence-backed project progress. Red Pitaya-only control architecture.">
+  <meta property="og:url" content="https://sadeesha-nawa.github.io/NV-Diamond-Project-Guide/">
+  <meta property="og:image" content="https://sadeesha-nawa.github.io/NV-Diamond-Project-Guide/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#102737">
+  <title>NV-Diamond Project — Setup, Reference & Progress</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+  <script src="project-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NV Diamond home"><span class="brand-mark" aria-hidden="true"></span><span>NV <span class="brand-light">/</span> DIAMOND</span></a>
+    <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#explorer">Setup</a><a href="#reference">Quick reference</a><a href="#progress">Progress</a></nav>
+    <span class="header-label">CAROLINA CHIP FAB</span>
+  </header>
+  <main id="top">
+    <section class="hero page-width" id="overview">
+      <div><p class="eyebrow">THE ENSEMBLE ODMR EXPERIMENT</p><h1>The experiment,<br><em>connected.</em></h1><p class="hero-description">We are building an ensemble NV-diamond experiment for optically detected magnetic resonance (ODMR). This is our shared setup guide, technical quick reference and record of project progress.</p><div class="hero-actions"><a class="primary-link" href="#explorer">Explore the setup</a><a class="secondary-link" href="#reference">Look up an interface</a></div></div>
+      <aside class="hero-note"><span class="overline">CONTROL ARCHITECTURE</span><strong>One Red Pitaya.<br> Two operating images.</strong><p>PyRPL for lock-in operation. A standalone FPGA image for pulse sequencing. Combining both on one image remains future work.</p><span class="status-tag">DESIGN &amp; OFFLINE PREPARATION</span></aside>
+    </section>
+
+    <section class="page-width project-progress" id="progress" aria-labelledby="progress-title">
+      <div class="section-heading"><div><p class="eyebrow">PROJECT RECORD</p><h2 id="progress-title">Where the project stands</h2></div><span class="review-date" id="review-date"></span></div>
+      <div class="project-introduction"><p id="project-summary"></p><div><span class="snapshot-label">RECORDED STAGE</span><strong id="project-stage"></strong></div></div>
+      <p class="progress-basis" id="progress-basis"></p>
+      <div class="progress-grid" id="workstream-progress"></div>
+      <details class="project-record-details"><summary>Decisions and dated milestones</summary><div class="record-columns"><div><h3>Architecture &amp; open decisions</h3><div id="project-decisions"></div></div><div><h3>Recorded milestones</h3><ol class="milestone-list" id="project-milestones"></ol></div></div></details>
+    </section>
+
+    <section class="explorer-section page-width" id="explorer" aria-labelledby="explorer-title">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE CONNECTIONS</p><h2 id="explorer-title">A map of the whole setup</h2></div><p>Choose a mode, then select a component.</p></div>
+      <div class="explorer-shell">
+        <div class="explorer-toolbar">
+          <div class="segmented" role="group" aria-label="Experiment mode"><button type="button" class="is-active" data-mode="all" aria-pressed="true">Full setup</button><button type="button" data-mode="cw" aria-pressed="false">CW ODMR</button><button type="button" data-mode="detection" aria-pressed="false">Detection test</button><button type="button" data-mode="pulsed" aria-pressed="false">Pulsed</button></div>
+          <div class="view-toggle" role="group" aria-label="Explorer view"><button type="button" id="map-view-button" aria-pressed="true">Map</button><button type="button" id="list-view-button" aria-pressed="false">List</button></div>
+        </div>
+        <div class="mode-note" id="mode-note" aria-live="polite"></div>
+        <div class="explorer-columns">
+          <div class="map-area">
+            <div class="channel-key" id="channel-key" aria-label="Signal layers"></div>
+            <div id="map-viewport" class="map-viewport">
+              <svg id="system-map" viewBox="0 0 1120 820" role="group" aria-labelledby="map-title map-description"><title id="map-title">NV-diamond experiment connection map</title><desc id="map-description">Selectable components connected by colored optical, RF, electrical and control paths. Keyboard users can tab to each component and press Enter.</desc><defs><pattern id="map-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#cbd5df"/></pattern></defs><rect width="1120" height="820" fill="url(#map-dots)"/><g id="map-content"></g></svg>
+              <div class="map-controls" role="group" aria-label="Map zoom"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-fit">Fit</button></div>
+            </div>
+            <div id="map-list" class="map-list" hidden></div>
+            <div class="map-caption"><span id="map-caption-text">Select a block for its role, connections and preparation status.</span><span>SCHEMATIC · NOT PHYSICAL WIRING</span></div>
+          </div>
+          <aside class="component-detail" id="component-detail" aria-labelledby="detail-title"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-width modes-section" id="modes" aria-labelledby="modes-title">
+      <div class="section-heading"><div><p class="eyebrow">SAME EXPERIMENT, DIFFERENT CONTROL</p><h2 id="modes-title">Three ways to run the setup</h2></div></div>
+      <div class="mode-cards">
+        <button type="button" class="mode-card" data-select-mode="detection"><span class="mode-kicker">DETECTOR BRING-UP</span><h3>Chop the light</h3><p>The 1 kHz comparator output switches the LED through its driver / MOSFET. Measure the detector response with the PyRPL lock-in.</p><span class="mode-footer">Red Pitaya image: PyRPL</span></button>
+        <button type="button" class="mode-card" data-select-mode="cw"><span class="mode-kicker">CONTINUOUS-WAVE ODMR</span><h3>Chop the microwaves</h3><p>Illuminate the sample while modulating the microwave gate. Sweep microwave frequency and record lock-in X.</p><span class="mode-footer">Red Pitaya image: PyRPL</span></button>
+        <button type="button" class="mode-card" data-select-mode="pulsed"><span class="mode-kicker">PULSED OPERATION</span><h3>Sequence the gates</h3><p>The Red Pitaya FPGA coordinates light, microwave and readout gates. Fast readout hardware remains to be selected.</p><span class="mode-footer">Red Pitaya image: standalone sequencer</span></button>
+      </div>
+      <p class="architecture-note"><strong>Architecture decision:</strong> sequencing runs directly on Red Pitaya E1 digital I/O. The existing sequencer and PyRPL designs use different FPGA images. Mode-dependent routes are alternatives, with electrical interfaces and polarity still to be reviewed.</p>
+    </section>
+
+    <section class="page-width reference-section" id="reference" aria-labelledby="reference-title">
+      <div class="section-heading"><div><p class="eyebrow">FOR DAILY PROJECT WORK</p><h2 id="reference-title">Signals at a glance</h2></div><label class="search-label"><span class="sr-only">Search signal interfaces</span><input type="search" id="signal-search" placeholder="Search signal, port or operating mode…"></label></div>
+      <p class="reference-intro">Logical interfaces and intended settings. These are preparation values; measured levels and exact board pins are still to be recorded.</p>
+      <div class="signal-table-wrap"><table class="signal-table"><caption class="sr-only">Signal producers, consumers, intended values, operating modes and validation status</caption><thead><tr><th scope="col">Signal</th><th scope="col">Connection</th><th scope="col">Intended value</th><th scope="col">Mode &amp; validation</th></tr></thead><tbody id="signal-rows"></tbody></table></div><p id="signal-empty" hidden>No matching interfaces.</p>
+      <div class="reference-notes"><p><strong>Clock:</strong> 125 MHz / 8 ns ticks. The 48 ns microwave example is 6 ticks; the 304 ns readout gate is 38 ticks.</p><p><strong>Mode choice:</strong> the current PyRPL and standalone sequencer images run separately. Chopping and pulsed gate outputs are alternative routes, with electrical compatibility to be reviewed.</p></div>
+    </section>
+
+    <section class="timing-section" id="timing" aria-labelledby="timing-title">
+      <div class="page-width timing-columns">
+        <div><p class="eyebrow">INSIDE THE PULSED MODE</p><h2 id="timing-title">Timing you can inspect.</h2><p>One tick is 8 ns. Adjust the microwave gate and watch readout move with it. The readout window stays 304 ns.</p><p class="small-note">Offline timing illustration. Initialization, dark, read-laser, idle and zero readout delay are preparation assumptions. This does not drive hardware.</p><label class="range-label" for="tau-range">Microwave width τ <output id="tau-output">48 ns · 6 ticks</output></label><input id="tau-range" type="range" min="8" max="160" step="8" value="48"><div class="preset-row"><button type="button" data-tau="48">48 ns example</button><button type="button" data-tau="80">80 ns example</button></div></div>
+        <div class="timing-figure"><div class="timing-figure-header"><span>MICROWAVE / READOUT TRANSITION</span><span>LOGIC HIGH = ENABLED</span></div><svg id="timing-chart" role="img" aria-label="Laser, microwave, and readout logic gates around the microwave transition"></svg><p id="timing-readout" aria-live="polite"></p><div class="timing-footnote">125 MHz · E1 digital outputs · board pin mapping and timing closure pending</div></div>
+      </div>
+    </section>
+
+    <section class="page-width component-section" id="components" aria-labelledby="components-title">
+      <div class="section-heading"><div><p class="eyebrow">THE PARTS AND THEIR PURPOSE</p><h2 id="components-title">Component index</h2></div><label class="search-label"><span class="sr-only">Search components</span><input type="search" id="component-search" placeholder="Search name, owner or signal…"></label></div>
+      <div class="inventory-filters" id="inventory-filters" role="group" aria-label="Component category"></div>
+      <div id="inventory" class="inventory"></div><p id="inventory-empty" hidden>No matching components. Try a different name or category.</p>
+    </section>
+
+    <section class="page-width evidence-section" aria-labelledby="evidence-title">
+      <div><p class="eyebrow">WHAT EXISTS TODAY</p><h2 id="evidence-title">Prepared on the computer.<br>Ready for bench review.</h2><p>The lock-in and chopping models, pulse-sequencer Verilog and acquisition loop are offline preparation. The saved example data are synthetic. Hardware assembly, measured interfaces and physical ODMR remain pending.</p></div>
+      <div class="evidence-links"><a href="evidence.html"><span>Control evidence and validation record</span><small>Dated software checks, simulation provenance and remaining bench work</small></a><a href="assets/chopping-schematic.svg" target="_blank" rel="noopener"><span>Chopping schematic</span><small>Provisional comparator circuit</small></a><a href="assets/sequence.svg" target="_blank" rel="noopener"><span>Generated pulse sequence</span><small>48 ns microwave · 304 ns readout</small></a><a href="assets/scan.svg" target="_blank" rel="noopener"><span>Saved simulated frequency scan</span><small>126 points · 630 individual readings</small></a><a href="assets/task-sheet.pdf" target="_blank" rel="noopener"><span>Original project task sheet</span><small>Planning source; the current guide records later architecture decisions</small></a></div>
+    </section>
+
+    <section class="page-width team-section" aria-labelledby="team-title"><div><p class="eyebrow">PEOPLE &amp; UPDATES</p><h2 id="team-title">A shared project reference.</h2><p>This guide is maintained in GitHub. Progress changes are reviewed commits, so the setup, evidence and project story have a traceable history.</p></div><div><div id="project-team" class="project-team"></div><div class="maintain-links"><a href="https://github.com/Sadeesha-nawa/NV-Diamond-Project-Guide/blob/main/docs/project-data.js" target="_blank" rel="noopener">Update the project record</a><a href="https://github.com/Sadeesha-nawa/NV-Diamond-Project-Guide/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">How to contribute</a></div></div></section>
+  </main>
+  <footer class="site-footer page-width"><div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>NV / DIAMOND</span></div><p>Project overview · quick reference · evidence-backed progress<br>Red Pitaya-only sequencing. Documentation review: <time id="footer-review-date" datetime="2026-12-02">2 December 2026</time>.</p><a href="https://github.com/Sadeesha-nawa/NV-Diamond-Project-Guide" target="_blank" rel="noopener">Website repository</a></footer>
+  <div class="sr-only" id="selection-announcement" aria-live="polite"></div>
+</body>
+</html>
